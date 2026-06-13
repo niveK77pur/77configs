@@ -77,6 +77,7 @@ lib.mkMerge [
         "hyprpm"
       ];
     };
+    gammastep.fedoraGeoclueAgent = true;
     services = {
       ssh-agent.enable = true;
       tailscale-systray.enable = true;

@@ -7,6 +7,7 @@
 in {
   options.gammastep = {
     enable = lib.mkEnableOption "gammastep";
+    fedoraGeoclueAgent = lib.mkEnableOption "a Geoclue demo agent for the geoclue2 provider (needed on Fedora; NixOS provides its own)";
   };
 
   config = lib.mkIf cfg.enable {
@@ -22,6 +23,19 @@ in {
         general = {
           gamma-night = 0.9;
         };
+      };
+    };
+
+    systemd.user.services.geoclue-agent = lib.mkIf cfg.fedoraGeoclueAgent {
+      Unit = {
+        Description = "Geoclue location agent";
+        PartOf = ["graphical-session.target"];
+        Before = ["gammastep.service"];
+      };
+      Install.WantedBy = ["graphical-session.target"];
+      Service = {
+        ExecStart = "/usr/libexec/geoclue-2.0/demos/agent";
+        Restart = "on-failure";
       };
     };
   };
