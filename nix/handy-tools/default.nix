@@ -49,7 +49,7 @@ in {
     ripgrep.enable = lib.mkDefault true;
     sx.enable = lib.mkDefault (!cfg.isServerConfiguration);
     taskwarrior.enable = lib.mkDefault (!cfg.isServerConfiguration);
-    tirith.enable = lib.mkDefault true;
+    tirith.enable = lib.mkDefault false; # TODO: high invocation delay
     viddy.enable = lib.mkDefault true;
     vidir.enable = lib.mkDefault true;
     yazi.enable = lib.mkDefault true;
