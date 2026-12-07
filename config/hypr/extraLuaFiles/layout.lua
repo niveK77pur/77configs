@@ -9,7 +9,7 @@ hl.define_submap(submap_name, "reset", function()
 
 	-- grouped/tabbed windows
 	hl.bind("@mainMod@ + G", hl.dsp.group.toggle())
-	hl.bind("@mainMod@ + L", hl.dsp.group.lock_active())
+	hl.bind("@mainMod@ + L", hl.dsp.group.lock())
 
 	-- swallow windows
 	hl.bind("@mainMod@ + X", hl.dsp.window.toggle_swallow())
