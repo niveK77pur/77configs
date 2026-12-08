@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   lib,
   config,
@@ -11,6 +12,16 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    home.packages = [
+      pkgs.ydotool # for plugin: mellotanica/launcher-pass
+      pkgs.grim # for plugin: fel/ocr
+      pkgs.slurp # for plugin: fel/ocr
+      pkgs.tesseract # for plugin: fel/ocr
+    ];
+    programs = {
+      # for plugin: knyrps/nix-search
+      nix-search-tv.enable = true;
+    };
     programs.noctalia = {
       enable = true;
       package = config.lib.nixGL.wrap pkgs.noctalia;
@@ -31,6 +42,7 @@ in {
             "clipboard"
             "group:g1"
             "screenshot"
+            "group:plugins"
           ];
           center = ["workspaces"];
           end = [
@@ -61,9 +73,55 @@ in {
                 "battery"
               ];
             }
+            {
+              enabled = true;
+              id = "plugins";
+              # accordion  = true;
+              members = [
+                "fel/ocr:ocr"
+                "0rgl/localsend-plus:widget"
+                "alok-debnath/shelf:shelf"
+                "detluck/tuxedo-control-center:bar"
+                "nightwatch75/topgrade-wrapper:topgrade-wrapper"
+              ];
+            }
           ];
         };
         #  }}}1
+
+        plugins = {
+          enabled = [
+            "0rgl/localsend-plus"
+            "alok-debnath/shelf"
+            "detluck/tuxedo-control-center"
+            "fel/ocr"
+            "kjvdven/case-convert"
+            "knyrps/nix-search" # BUG: Fix nix-search-tv
+            "mellotanica/launcher-pass"
+            "nightwatch75/topgrade-wrapper"
+            "noctalia/kaomoji"
+            "noctalia/translator"
+            "weinguyen/shell-command"
+            # "mgeldi/pixel-shift"
+            # "zhangdm/als-brightness"
+          ];
+          #  {{{
+          source = [
+            {
+              name = "official";
+              kind = "path";
+              location = "${inputs.noctalia-plugins-official}";
+              enabled = true;
+            }
+            {
+              name = "community";
+              kind = "path";
+              location = "${inputs.noctalia-plugins-community}";
+              enabled = true;
+            }
+          ];
+          #  }}}
+        };
 
         dock = {
           auto_hide = true;
