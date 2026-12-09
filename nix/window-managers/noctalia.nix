@@ -29,8 +29,13 @@ in {
       pkgs.tesseract # for plugin: fel/ocr
     ];
     programs = {
-      # for plugin: knyrps/nix-search
-      nix-search-tv.enable = true;
+      nix-search-tv = {
+        # for plugin: knyrps/nix-search
+        enable = true;
+        settings = {
+          indexes = ["nixpkgs" "nixos" "home-manager" "noogle"];
+        };
+      };
     };
     programs.noctalia = {
       enable = true;
@@ -104,7 +109,7 @@ in {
             "alok-debnath/shelf"
             "fel/ocr"
             "kjvdven/case-convert"
-            "knyrps/nix-search" # BUG: Fix nix-search-tv
+            "knyrps/nix-search"
             "mellotanica/launcher-pass"
             "nightwatch75/topgrade-wrapper"
             "noctalia/kaomoji"
