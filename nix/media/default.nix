@@ -22,7 +22,6 @@ in {
       yt-dlp.enable = lib.mkDefault true;
     }
     (lib.mkIf (!cfg.isServerConfiguration) {
-      flameshot.enable = lib.mkDefault true;
       mpv.enable = lib.mkDefault true;
       sioyek.enable = lib.mkDefault true;
       streamlink.enable = lib.mkDefault true;
