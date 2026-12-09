@@ -114,7 +114,6 @@ in {
     {
       dunst.enable = true;
       awww.enable = true;
-      clipse.enable = true;
       noctalia.enable = true;
       flameshot.enable = false;
       pass.enable = true;
@@ -589,7 +588,7 @@ in {
                 # clipboard manager {{{2
                 (mkBind {
                   key = "V";
-                  params = "${config.wezterm.package}/bin/wezterm start --class clipse -e clipse";
+                  params = "${noctaliaExe} msg panel-toggle clipboard";
                 })
 
                 # Move/resize windows with mainMod + LMB/RMB and dragging {{{2
