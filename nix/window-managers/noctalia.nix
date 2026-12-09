@@ -91,7 +91,6 @@ in {
                 "fel/ocr:ocr"
                 "0rgl/localsend-plus:widget"
                 "alok-debnath/shelf:shelf"
-                "detluck/tuxedo-control-center:bar"
                 "nightwatch75/topgrade-wrapper:topgrade-wrapper"
               ];
             }
@@ -103,7 +102,6 @@ in {
           enabled = [
             "0rgl/localsend-plus"
             "alok-debnath/shelf"
-            "detluck/tuxedo-control-center"
             "fel/ocr"
             "kjvdven/case-convert"
             "knyrps/nix-search" # BUG: Fix nix-search-tv
