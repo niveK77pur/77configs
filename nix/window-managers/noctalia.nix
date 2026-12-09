@@ -152,8 +152,13 @@ in {
             save_to_file = false;
           };
         };
+        storage = {
+          key_source = "file";
+          key_file = config.age.secrets.noctalia-master-key.path;
+        };
       };
     };
+    age.secrets.noctalia-master-key.file = ../../secrets/noctalia-encrypted-storage-master-key.age;
   };
 }
 # vim: fdm=marker

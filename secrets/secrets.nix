@@ -5,4 +5,5 @@ let
   niveK77pur = [tuxedo titan];
 in {
   "claude-auth.age".publicKeys = niveK77pur ++ [optiplex];
+  "noctalia-encrypted-storage-master-key.age".publicKeys = niveK77pur;
 }
