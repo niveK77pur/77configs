@@ -141,7 +141,10 @@ in {
         };
 
         shell = {
-          launcher.layout = "simple";
+          launcher = {
+            layout = "simple";
+            category_icons_only = true;
+          };
           password_style = "random";
           polkit_agent = true;
           screenshot = {
