@@ -113,7 +113,6 @@ in {
     lib.mkIf cfg.enable
     {
       noctalia.enable = true;
-      flameshot.enable = false;
       pass.enable = true;
       ghostty = {
         enable = true;
