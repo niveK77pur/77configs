@@ -40,8 +40,8 @@ in {
           start = [
             "launcher"
             "clipboard"
-            "group:g1"
             "screenshot"
+            "group:g1"
             "group:plugins"
           ];
           center = ["workspaces"];
