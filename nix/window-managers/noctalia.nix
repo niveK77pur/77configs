@@ -134,6 +134,7 @@ in {
 
         audio = {
           enable_overdrive = true;
+          enable_notification_sounds = false;
         };
         brightness = {
           enable_ddcutil = true;
