@@ -139,9 +139,7 @@ in {
           enable_ddcutil = true;
           minimum_brightness = 0.1;
         };
-        # widget = {
-        #   date.vertical_format = "{:%d\\n%m}";
-        # };
+
         shell = {
           launcher.layout = "simple";
           password_style = "random";
