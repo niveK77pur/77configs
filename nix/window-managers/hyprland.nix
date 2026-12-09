@@ -112,7 +112,6 @@ in {
   config =
     lib.mkIf cfg.enable
     {
-      dunst.enable = true;
       awww.enable = true;
       noctalia.enable = true;
       flameshot.enable = false;
@@ -518,26 +517,18 @@ in {
                   };
                 })
 
-                # Dunst notifications {{{2
+                # Notifications {{{2
                 (mkBind {
                   key = "F1";
-                  params = pkgs.writeShellScript "dunst-toggle.sh" ''
-                    dunstctl set-paused toggle
-                    [ "$(dunstctl is-paused)" = "false" ] && notify-send --urgency=low "dunstctl" "Notifications are back on"
-                  '';
+                  params = "${noctaliaExe} msg notification-dnd-toggle";
                 })
                 (mkBind {
                   key = "F2";
-                  params = "dunstctl history-pop";
+                  params = "${noctaliaExe} msg panel-toggle control-center notifications";
                 })
                 (mkBind {
                   key = "F3";
-                  params = "dunstctl close";
-                })
-                (mkBind {
-                  extraMods = "SHIFT";
-                  key = "F3";
-                  params = "dunstctl close-all";
+                  params = "${noctaliaExe} msg notification-clear-active";
                 })
 
                 # Media buttons {{{2
@@ -675,7 +666,6 @@ in {
             autoLoad = true;
             content = pkgs.writeText "hypr-autostart.lua" ''
               hl.on("hyprland.start", function()
-                hl.exec_cmd("${config.services.dunst.package}/bin/dunst")
                 hl.exec_cmd("${noctaliaExe}")
                 hl.exec_cmd("${lib.getExe config.services.gammastep.package}")
                 hl.exec_cmd("${lib.getExe pkgs.wayscriber} --daemon")
