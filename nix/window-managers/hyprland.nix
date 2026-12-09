@@ -372,6 +372,11 @@ in {
                   key = "TAB";
                   params = "${noctaliaExe} msg window-switcher hold";
                 })
+                (mkBind {
+                  extraMods = "SHIFT";
+                  key = "D";
+                  params = "${noctaliaExe} msg plugin alok-debnath/shelf:service all toggle";
+                })
 
                 # Move focus with mainMod + arrow keys {{{2
                 (mkBind {
