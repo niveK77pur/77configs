@@ -23,7 +23,6 @@ in {
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      pkgs.ydotool # for plugin: mellotanica/launcher-pass
       pkgs.grim # for plugin: fel/ocr
       pkgs.slurp # for plugin: fel/ocr
       pkgs.tesseract # for plugin: fel/ocr
