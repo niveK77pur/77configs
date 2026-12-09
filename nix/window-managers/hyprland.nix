@@ -138,8 +138,6 @@ in {
         pkgs.xdg-desktop-portal-hyprland
       ];
 
-      services.hyprpolkitagent.enable = true;
-
       wayland.windowManager.hyprland = {
         configType = "lua";
         enable = true; # enable Hyprland
