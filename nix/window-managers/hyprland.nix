@@ -368,6 +368,10 @@ in {
                   key = "P";
                   params = "${noctaliaExe} msg panel-toggle 'launcher /pass '";
                 })
+                (mkBind {
+                  key = "TAB";
+                  params = "${noctaliaExe} msg window-switcher hold";
+                })
 
                 # Move focus with mainMod + arrow keys {{{2
                 (mkBind {
