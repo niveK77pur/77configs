@@ -38,10 +38,7 @@ lib.mkMerge [
       SCREEN = "eDP";
       OUTPUT = "DisplayPort-0";
     };
-    awww.service = {
-      enable = true;
-      imagesDir = "/home/kuni/Pictures/i3wallpapers/active";
-    };
+    programs.noctalia.settings.wallpaper.directory = "/home/kuni/Pictures/i3wallpapers/active";
     sx.base16Scheme = stylix-base16Scheme;
     hyprland = {
       enable = true;

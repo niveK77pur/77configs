@@ -112,7 +112,6 @@ in {
   config =
     lib.mkIf cfg.enable
     {
-      awww.enable = true;
       noctalia.enable = true;
       flameshot.enable = false;
       pass.enable = true;

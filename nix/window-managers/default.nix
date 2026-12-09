@@ -19,6 +19,5 @@ in {
   config = lib.mkIf (cfg.enableAll && (!cfg.isServerConfiguration)) {
     autoraise.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isDarwin;
     hyprland.enable = lib.mkDefault true;
-    awww.enable = lib.mkDefault true;
   };
 }

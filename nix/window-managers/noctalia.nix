@@ -140,7 +140,14 @@ in {
         };
 
         lockscreen.enabled = true;
-        wallpaper.enabled = false;
+        wallpaper = {
+          edge_smoothness = 0;
+          transition_duration = 5000;
+          automation = {
+            enabled = true;
+            recursive = true;
+          };
+        };
 
         audio = {
           enable_overdrive = true;
