@@ -8,7 +8,7 @@
   mainMod = "SUPER";
   resizeWindowAmount = 40;
   hyprshutdown = config.lib.nixGL.wrap pkgs.hyprshutdown;
-  noctaliaExe = lib.getExe config.programs.noctalia.package;
+  noctaliaExe = config.noctalia.noctaliaExe;
   #  {{{1
   envVars = {
     # Hint Electron apps to use Wayland
@@ -121,14 +121,6 @@ in {
       };
       stylix.targets.ghostty.fonts.override.sizes.terminal = 10;
       programs.wezterm.settings.font_size = lib.mkForce 10;
-      wlogout = {
-        enable = true;
-        override-layout = {
-          Logout.action = lib.getExe hyprshutdown;
-        };
-      };
-      hyprlock.enable = true;
-      hypridle.enable = true;
       gammastep.enable = true;
       home.packages = [
         pkgs.hyprshot
@@ -354,7 +346,7 @@ in {
                 })
                 (mkBind {
                   key = "M";
-                  params = "wlogout --show-binds";
+                  params = "${noctaliaExe} msg panel-toggle session";
                 })
                 (mkBind {
                   extraMods = ["CTRL"];

@@ -75,6 +75,7 @@ lib.mkMerge [
     };
     programs = {
       hyprlock.package = null; # nixpkgs hyprlock does not respect Fedora PAM config
+      noctalia.package = lib.mkForce null; # nixpkgs noctalia lock screen does not respect Fedora PAM config
       topgrade.settings.misc.disable = [
         "hyprpm"
       ];

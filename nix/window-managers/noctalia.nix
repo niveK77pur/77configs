@@ -9,6 +9,16 @@
 in {
   options.noctalia = {
     enable = lib.mkEnableOption "noctalia";
+    noctaliaExe = lib.mkOption {
+      type = lib.types.str;
+      internal = true;
+      readOnly = true;
+      default =
+        if config.programs.noctalia.package != null
+        then lib.getExe config.programs.noctalia.package
+        else "noctalia";
+      description = "Executable for noctalia, depending on nix or system install";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -129,7 +139,7 @@ in {
           reserve_space = false;
         };
 
-        lockscreen.enabled = false;
+        lockscreen.enabled = true;
         wallpaper.enabled = false;
 
         audio = {
