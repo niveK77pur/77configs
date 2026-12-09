@@ -140,7 +140,6 @@ in {
       hyprlock.enable = true;
       hypridle.enable = true;
       gammastep.enable = true;
-      avizo.enable = true;
       home.packages = [
         pkgs.hyprshot
         pkgs.wayscriber
@@ -557,6 +556,49 @@ in {
                   params = "dunstctl close-all";
                 })
 
+                # Media buttons {{{2
+                (mkBind {
+                  MODS = [];
+                  key = "XF86AudioMute";
+                  params = "${noctaliaExe} msg volume-mute";
+                  flags = {locked = true;};
+                })
+                (mkBind {
+                  MODS = [];
+                  key = "XF86AudioRaiseVolume";
+                  params = "${noctaliaExe} msg volume-up";
+                  flags = {
+                    locked = true;
+                    repeating = true;
+                  };
+                })
+                (mkBind {
+                  MODS = [];
+                  key = "XF86AudioLowerVolume";
+                  params = "${noctaliaExe} msg volume-down";
+                  flags = {
+                    locked = true;
+                    repeating = true;
+                  };
+                })
+                (mkBind {
+                  MODS = [];
+                  key = "XF86MonBrightnessUp";
+                  params = "${noctaliaExe} msg brightness-up";
+                  flags = {
+                    locked = true;
+                    repeating = true;
+                  };
+                })
+                (mkBind {
+                  MODS = [];
+                  key = "XF86MonBrightnessDown";
+                  params = "${noctaliaExe} msg brightness-down";
+                  flags = {
+                    locked = true;
+                    repeating = true;
+                  };
+                })
                 # clipboard manager {{{2
                 (mkBind {
                   key = "V";
@@ -577,51 +619,6 @@ in {
 
                 # }}}2
               ]
-              # {{{2
-              ++ (lib.optionals config.avizo.enable [
-                (mkBind {
-                  MODS = [];
-                  key = "XF86AudioMute";
-                  params = "${config.avizo.package}/bin/volumectl toggle-mute";
-                  flags = {locked = true;};
-                })
-                (mkBind {
-                  MODS = [];
-                  key = "XF86AudioRaiseVolume";
-                  params = "${config.avizo.package}/bin/volumectl -u up";
-                  flags = {
-                    locked = true;
-                    repeating = true;
-                  };
-                })
-                (mkBind {
-                  MODS = [];
-                  key = "XF86AudioLowerVolume";
-                  params = "${config.avizo.package}/bin/volumectl -u down";
-                  flags = {
-                    locked = true;
-                    repeating = true;
-                  };
-                })
-                (mkBind {
-                  MODS = [];
-                  key = "XF86MonBrightnessUp";
-                  params = "${config.avizo.package}/bin/lightctl up";
-                  flags = {
-                    locked = true;
-                    repeating = true;
-                  };
-                })
-                (mkBind {
-                  MODS = [];
-                  key = "XF86MonBrightnessDown";
-                  params = "${config.avizo.package}/bin/lightctl down";
-                  flags = {
-                    locked = true;
-                    repeating = true;
-                  };
-                })
-              ])
               # {{{2
               ++ (
                 lib.optionals config.services.playerctld.enable [
@@ -719,8 +716,7 @@ in {
             autoLoad = true;
             content = pkgs.replaceVars ../../config/hypr/extraLuaFiles/system.lua {
               inherit mainMod;
-              lightctl = "${config.avizo.package}/bin/lightctl";
-              volumectl = "${config.avizo.package}/bin/volumectl";
+              noctalia = noctaliaExe;
             };
           };
           "submap.layout" = {

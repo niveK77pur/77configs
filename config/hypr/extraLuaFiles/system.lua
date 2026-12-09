@@ -6,8 +6,8 @@ hl.bind(trigger, hl.dsp.submap(submap_name))
 hl.define_submap(submap_name, function()
 	for i = 0, 9 do
 		local value = (i + 1) * 10
-		local dispatch_screen = hl.dsp.exec_cmd("@lightctl@ set " .. value)
-		local dispatch_volume = hl.dsp.exec_cmd("@volumectl@ set " .. value)
+		local dispatch_screen = hl.dsp.exec_cmd("@noctalia@ msg brightness-set " .. value)
+		local dispatch_volume = hl.dsp.exec_cmd("@noctalia@ msg volume-set " .. value)
 
 		-- number row
 		hl.bind("code:" .. (i + 10), dispatch_screen)
