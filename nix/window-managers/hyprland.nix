@@ -9,6 +9,7 @@
   resizeWindowAmount = 40;
   hyprshutdown = config.lib.nixGL.wrap pkgs.hyprshutdown;
   satty = config.lib.nixGL.wrap pkgs.satty;
+  noctaliaExe = lib.getExe config.programs.noctalia.package;
   #  {{{1
   envVars = {
     # Hint Electron apps to use Wayland
@@ -694,7 +695,7 @@ in {
             content = pkgs.writeText "hypr-autostart.lua" ''
               hl.on("hyprland.start", function()
                 hl.exec_cmd("${config.services.dunst.package}/bin/dunst")
-                hl.exec_cmd("${lib.getExe config.programs.noctalia.package}")
+                hl.exec_cmd("${noctaliaExe}")
                 hl.exec_cmd("${lib.getExe config.services.gammastep.package}")
                 hl.exec_cmd("${lib.getExe pkgs.wayscriber} --daemon")
                 hl.exec_cmd("${cfg.launcher} server")
