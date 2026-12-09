@@ -63,12 +63,6 @@ in {
       description = "Command to be executed for opening a terminal";
     };
     #  {{{1
-    launcher = lib.mkOption {
-      default = lib.getExe config.programs.vicinae.package;
-      type = lib.types.str;
-      description = "Command to use for the app launcher";
-    };
-    #  {{{1
     monitor = lib.mkOption {
       default = [];
       type = lib.types.listOf (lib.types.submodule {
@@ -118,7 +112,6 @@ in {
   config =
     lib.mkIf cfg.enable
     {
-      vicinae.enable = true;
       dunst.enable = true;
       awww.enable = true;
       clipse.enable = true;
@@ -143,10 +136,6 @@ in {
         pkgs.hyprshot
         pkgs.wayscriber
         hyprshutdown
-        # needed by passmenu
-        (pkgs.writeShellScriptBin "dmenu-wl" ''
-          ${cfg.launcher} dmenu "$@"
-        '')
         pkgs.xdg-desktop-portal-hyprland
       ];
 
@@ -387,11 +376,11 @@ in {
                 })
                 (mkBind {
                   key = "D";
-                  params = "${cfg.launcher} toggle";
+                  params = "${noctaliaExe} msg panel-toggle launcher";
                 })
                 (mkBind {
                   key = "P";
-                  params = "${pkgs.pass}/bin/passmenu";
+                  params = "${noctaliaExe} msg panel-toggle 'launcher /pass '";
                 })
 
                 # Move focus with mainMod + arrow keys {{{2
@@ -693,7 +682,6 @@ in {
                 hl.exec_cmd("${noctaliaExe}")
                 hl.exec_cmd("${lib.getExe config.services.gammastep.package}")
                 hl.exec_cmd("${lib.getExe pkgs.wayscriber} --daemon")
-                hl.exec_cmd("${cfg.launcher} server")
               end)
             '';
           };
