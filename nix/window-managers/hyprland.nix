@@ -8,7 +8,6 @@
   mainMod = "SUPER";
   resizeWindowAmount = 40;
   hyprshutdown = config.lib.nixGL.wrap pkgs.hyprshutdown;
-  satty = config.lib.nixGL.wrap pkgs.satty;
   noctaliaExe = lib.getExe config.programs.noctalia.package;
   #  {{{1
   envVars = {
@@ -144,7 +143,6 @@ in {
         pkgs.hyprshot
         pkgs.wayscriber
         hyprshutdown
-        satty
         # needed by passmenu
         (pkgs.writeShellScriptBin "dmenu-wl" ''
           ${cfg.launcher} dmenu "$@"
@@ -703,8 +701,8 @@ in {
             autoLoad = true;
             content = pkgs.replaceVars ../../config/hypr/extraLuaFiles/screenshot.lua {
               inherit mainMod;
+              noctalia = noctaliaExe;
               magick = lib.getExe pkgs.imagemagick;
-              satty = lib.getExe satty;
               hyprshot-tesseract = pkgs.writers.writeFish "hyprshot-tesseract.fish" ''
                 set text (hyprshot --freeze -m region --raw | ${lib.getExe pkgs.tesseract} - - | string collect)
                 notify-send "hyprshot tesseract copy to clipboard" $text
