@@ -374,6 +374,11 @@ in {
                 })
                 (mkBind {
                   extraMods = "SHIFT";
+                  key = "TAB";
+                  params = "${noctaliaExe} msg panel-toggle 'launcher /win '";
+                })
+                (mkBind {
+                  extraMods = "SHIFT";
                   key = "D";
                   params = "${noctaliaExe} msg plugin alok-debnath/shelf:service all toggle";
                 })
