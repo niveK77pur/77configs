@@ -114,9 +114,6 @@ in {
             extensions = [".nix"];
           };
         };
-        plugin = [
-          "@franlol/opencode-md-table-formatter@latest"
-        ];
       };
       cli = {
         tabs.mode = "off";
