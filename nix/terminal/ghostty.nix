@@ -7,9 +7,9 @@
   cfg = config.ghostty;
   ghostty-cursor-shaders = pkgs.fetchFromGitHub {
     owner = "sahaj-b";
-    repo = "ghostty-cursor-shaders";
-    rev = "4faa83e4b9306750fc8de64b38c6f53c57862db8";
-    hash = "sha256-ruhEqXnWRCYdX5mRczpY3rj1DTdxyY3BoN9pdlDOKrE=";
+    repo = "cursor-shaders";
+    rev = "9ad9158a93c0de0c045e1c6b27df37da698bc8af";
+    hash = "sha256-TnoQvptwjs6P5/JfJO1CR3yhCfCcaw5wvPr5oEhn4Ho=";
   };
   shaders = let
     shader-list = [
