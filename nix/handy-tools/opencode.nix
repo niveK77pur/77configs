@@ -118,6 +118,14 @@ in {
           "@franlol/opencode-md-table-formatter@latest"
         ];
       };
+      cli = {
+        tabs.mode = "off";
+        prompt.image_preview = true;
+        session = {
+          scrollbar = true;
+          image_preview = true;
+        };
+      };
     };
   };
 }
