@@ -116,6 +116,7 @@ in {
         };
       };
       cli = {
+        theme.name = "stylix"; # Remove when opencode v2 is merged into stylix
         tabs.mode = "off";
         prompt.image_preview = true;
         session = {
