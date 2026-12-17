@@ -709,8 +709,6 @@ in {
           };
         };
       };
-
-      home.sessionVariables = envVars;
     };
 }
 # vim: foldmethod=marker
