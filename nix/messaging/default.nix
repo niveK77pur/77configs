@@ -17,6 +17,7 @@ in {
 
   config = lib.mkIf (cfg.enableAll && (!cfg.isServerConfiguration)) {
     discord.enable = lib.mkDefault true;
+    matrix.enable = lib.mkDefault true;
     signal.enable = lib.mkDefault true;
     thunderbird.enable = lib.mkDefault true;
   };
