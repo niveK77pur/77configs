@@ -25,6 +25,7 @@ lib.mkMerge [
     opencode.enable = true;
     slack.enable = true;
     gcloud.enable = true;
+    ferdium.enable = true;
     glab.enable = true;
     keychain.enable = true;
     categories.enableAll = true;
