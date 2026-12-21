@@ -160,6 +160,14 @@ in {
           minimum_brightness = 0.1;
         };
 
+        widget = {
+          date.vertical_format = ''{:d%\n%m}'';
+          network.show_label = false;
+          tray.drawer = true;
+          spacer_2.length = 15;
+          volume.show_label = false;
+          # workspaces.capsule = true;
+        };
         shell = {
           launcher = {
             layout = "simple";
