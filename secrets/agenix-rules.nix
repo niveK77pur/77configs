@@ -6,4 +6,5 @@ let
 in {
   "claude-auth.age".publicKeys = niveK77pur ++ [optiplex];
   "noctalia-encrypted-storage-master-key.age".publicKeys = niveK77pur;
+  "trilium-etapi-token.age".publicKeys = niveK77pur;
 }

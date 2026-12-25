@@ -5,6 +5,7 @@
   ...
 }: let
   cfg = config.opencode;
+  trilium-mcp-enabled = config.programs.mcp.servers ? trilium.enabled;
   bwrap-opencode = pkgs.callPackage ../myscripts/derivations/bwrap-ai.nix {
     pname = "bwrap-opencode";
     extraRuntimeInputs = [config.programs.opencode.package];
@@ -13,6 +14,7 @@
         --shared-dest /tmp/opencode
         --rw "$HOME/.local/share/opencode"
         --rw "$HOME/.local/state/opencode"
+        ${lib.optionalString trilium-mcp-enabled ''--setenv TRILIUM_ETAPI_TOKEN "''${TRILIUM_ETAPI_TOKEN:-"$(cat "${config.age.secrets.trilium-etapi-token.path}")"}"''}
       )
       base_command=(opencode --standalone --auto)
     '';
@@ -75,6 +77,17 @@ in {
     programs.opencode = {
       enable = true;
       enableMcpIntegration = true;
+      package =
+        lib.mkIf trilium-mcp-enabled
+        (pkgs.symlinkJoin {
+          name = "opencode-auth";
+          paths = [pkgs.opencode];
+          nativeBuildInputs = [pkgs.makeWrapper];
+          postBuild = ''
+            wrapProgram $out/bin/${pkgs.opencode.meta.mainProgram} \
+              --run 'export TRILIUM_ETAPI_TOKEN="''${TRILIUM_ETAPI_TOKEN:-"$(cat "${config.age.secrets.trilium-etapi-token.path}")"}"'
+          '';
+        });
       context = ../../config/opencode/AGENTS.md;
       skills = {
         jujutsu = "${jujutsu-skill}/jujutsu";
@@ -125,5 +138,6 @@ in {
         };
       };
     };
+    age.secrets.trilium-etapi-token.file = ../../secrets/trilium-etapi-token.age;
   };
 }

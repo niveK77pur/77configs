@@ -25,7 +25,14 @@ in {
             "/tmp/arxiv-mcp-server/papers"
           ];
         };
+        trilium = {
+          enabled = cfg.trilium.enable;
+          type = "http";
+          url = "https://wiki.kevinbiewesch.com/mcp";
+          headers.Authorization = "Bearer {env:TRILIUM_ETAPI_TOKEN}";
+        };
       };
     };
+    age.secrets.trilium-etapi-token.file = ../../secrets/trilium-etapi-token.age;
   };
 }
