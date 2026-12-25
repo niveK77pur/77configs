@@ -85,19 +85,6 @@ lib.mkMerge [
     };
   }
   {
-    programs.mcp = {
-      enable = true;
-      # servers.arxiv-mcp-server = {
-      #   command = "${pkgs.uv}/bin/uvx";
-      #   args = [
-      #     "arxiv-mcp-server"
-      #     "--storage-path"
-      #     "/tmp/arxiv-mcp-server/papers"
-      #   ];
-      # };
-    };
-  }
-  {
     services.syncthing = {
       enable = true;
       tray.enable = true;

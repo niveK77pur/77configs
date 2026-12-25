@@ -40,6 +40,7 @@ in {
     lazygit.enable = lib.mkDefault true;
     lf.enable = lib.mkDefault true;
     magic-wormhole.enable = lib.mkDefault true;
+    mcp.enable = lib.mkDefault (config.opencode.enable || config.claude.enable);
     mosh.enable = lib.mkDefault true;
     nix-your-shell.enable = lib.mkDefault true;
     parallel.enable = lib.mkDefault true;
