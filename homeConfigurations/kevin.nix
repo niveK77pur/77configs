@@ -55,6 +55,16 @@ lib.mkMerge [
     services.awww.extraArgs = ["--layer" "bottom"];
   }
   {
+    ntfy = {
+      enable = true;
+      topics = map (t: "https://push.kevinbiewesch.com/${t}") [
+        "vikunja"
+        "mealie"
+        "test"
+      ];
+    };
+  }
+  {
     stylix.targets.mangohud.fonts.override.sizes.applications = lib.mkForce 30;
     programs.zathura.options.zoom-max = 10000;
   }
