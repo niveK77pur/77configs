@@ -6,13 +6,19 @@
   ...
 }: let
   cfg = config.sx;
+  nightfox-nvim = pkgs.fetchFromGitHub {
+    owner = "EdenEast";
+    repo = "nightfox.nvim";
+    rev = "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a";
+    hash = "sha256-LR0VqMMuH3GN6uI2aun7yOFsLxhGASMnFuzMrhPNJ+Q=";
+  };
 in {
   imports = [inputs.stylix.homeModules.stylix];
   options.sx = {
     enable = lib.mkEnableOption "sx";
     base16Scheme = lib.mkOption {
       type = lib.types.path;
-      default = "${pkgs.vimPlugins.nightfox-nvim}/extra/duskfox/base16.yaml";
+      default = "${nightfox-nvim}/extra/duskfox/base16.yaml";
     };
   };
 
