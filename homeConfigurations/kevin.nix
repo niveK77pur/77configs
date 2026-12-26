@@ -59,6 +59,7 @@ lib.mkMerge [
       topics = map (t: "https://push.kevinbiewesch.com/${t}") [
         "vikunja"
         "mealie"
+        "ai"
         "test"
       ];
     };
