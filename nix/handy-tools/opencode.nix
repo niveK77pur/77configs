@@ -6,6 +6,31 @@
 }: let
   cfg = config.opencode;
   trilium-mcp-enabled = config.programs.mcp.servers ? trilium.enabled;
+  ntfy-config = {
+    server = "https://push.kevinbiewesch.com";
+    topic = "ai";
+    events = {
+      complete = {
+        title = "Agent Idle [{session}]";
+        message = "Agent has finished. {duration}";
+      };
+      failure = {
+        title = "Agent Error [{session}]";
+        message = "An error has occurred: {error}";
+      };
+      permission = {
+        title = "Permission Asked [{session}]";
+        message = "Agent needs permission: {action} {resources}";
+      };
+      question = {
+        title = "Question [{session}]";
+        message = "{question}";
+      };
+    };
+  };
+  ntfy-auto-config = lib.recursiveUpdate ntfy-config {
+    events.permission = false;
+  };
   bwrap-opencode = pkgs.callPackage ../myscripts/derivations/bwrap-ai.nix {
     pname = "bwrap-opencode";
     extraRuntimeInputs = [config.programs.opencode.package];
@@ -14,6 +39,7 @@
         --shared-dest /tmp/opencode
         --rw "$HOME/.local/share/opencode"
         --rw "$HOME/.local/state/opencode"
+        --setenv OPENCODE_NTFY_CONFIG "$HOME/.config/opencode/opencode-ntfy-auto.json"
         ${lib.optionalString trilium-mcp-enabled ''--setenv TRILIUM_ETAPI_TOKEN "''${TRILIUM_ETAPI_TOKEN:-"$(cat "${config.age.secrets.trilium-etapi-token.path}")"}"''}
       )
       base_command=(opencode --standalone --auto)
@@ -127,6 +153,7 @@ in {
             extensions = [".nix"];
           };
         };
+        plugins = ["@maxpeterkaya/opencode-ntfy-sh"];
       };
       cli = {
         theme.name = "stylix"; # Remove when opencode v2 is merged into stylix
@@ -139,5 +166,10 @@ in {
       };
     };
     age.secrets.trilium-etapi-token.file = ../../secrets/trilium-etapi-token.age;
+
+    xdg.configFile = {
+      "opencode/opencode-ntfy.json".text = builtins.toJSON ntfy-config;
+      "opencode/opencode-ntfy-auto.json".text = builtins.toJSON ntfy-auto-config;
+    };
   };
 }
